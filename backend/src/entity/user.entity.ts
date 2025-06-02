@@ -1,11 +1,6 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  BaseEntity,
-} from "typeorm";
+import { PrimaryGeneratedColumn, Column, BaseEntity } from "typeorm";
 
-@Entity()
+
 export abstract class User extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
