@@ -1,6 +1,5 @@
 import { PrimaryGeneratedColumn, Column, BaseEntity } from "typeorm";
 
-
 export abstract class User extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;

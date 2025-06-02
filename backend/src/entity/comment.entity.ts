@@ -1,0 +1,21 @@
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne } from "typeorm";
+import { Lecturer } from "./lecturer.entity";
+import { Application } from "./application.entity";
+
+@Entity()
+export class Comment {
+    @PrimaryGeneratedColumn()
+    id: number;
+
+    @Column("text")
+    content: string;
+
+    @CreateDateColumn()
+    createdAt: Date;
+
+    @ManyToOne(() => Lecturer, { nullable: false } )
+    lecturer: Lecturer;
+
+    @ManyToOne(() => Application, application => application.comments, { nullable: false })
+    application: Application;
+}

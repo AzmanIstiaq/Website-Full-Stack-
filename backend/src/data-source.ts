@@ -1,6 +1,10 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
-import { User } from "./entity/user.entity";
+import { Lecturer } from "./entity/lecturer.entity";
+import { Applicant } from "./entity/applicant.entity";
+import { Course } from "./entity/course.entity";
+import { Application } from "./entity/application.entity";
+import { Comment } from "./entity/comment.entity";
 
 export const AppDataSource = new DataSource({
   type: "mysql",
@@ -11,7 +15,7 @@ export const AppDataSource = new DataSource({
   database: "S3755066",
   synchronize: false,
   logging: true,
-  entities: [User],
+  entities: [Lecturer, Applicant, Course, Application, Comment],
   migrations: [],
   subscribers: [],
 });

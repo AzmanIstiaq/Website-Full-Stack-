@@ -1,6 +1,7 @@
 import { Entity, Column, PrimaryGeneratedColumn, ManyToOne, Unique, CreateDateColumn } from "typeorm";
 import { Applicant } from "./applicant.entity";
 import { Course } from "./course.entity";
+import { Comment } from "./comment.entity";
 
 export type PositionType = "Tutor" | "Lab Assistant";
 export type AvailabilityType = "Full Time" | "Part Time";
@@ -34,4 +35,7 @@ export class Application {
 
     @CreateDateColumn()
     createdAt: Date;
+
+    @OneToMany(() => Comment, comment => comment.application)
+    comments: Comment[];
 }
