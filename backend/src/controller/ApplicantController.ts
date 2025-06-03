@@ -10,7 +10,7 @@ export class ApplicantController {
   
  // gets all applicants from the database
    
-  async all(request: Request, response: Response) {
+  async getAll(request: Request, response: Response) {
     const applicants = await this.applicantRepository.find();
     return response.json(applicants);
   }
@@ -18,7 +18,7 @@ export class ApplicantController {
   
  // gets an applicant by their ID
    
-  async one(request: Request, response: Response) {
+  async getOne(request: Request, response: Response) {
     const id = parseInt(request.params.id);
     const applicant = await this.applicantRepository.findOne({
       where: { userID: id },
@@ -34,10 +34,10 @@ export class ApplicantController {
  
  // creates a new applicant
 
-  async save(request: Request, response: Response) {
+  async create(request: Request, response: Response) {
     const { firstName, lastName, email, userName, password } = request.body;
 
-    const applicant = Object.assign(new Applicant(), {
+    const applicant = this.applicantRepository.create({
       firstName,
       lastName,
       email,
@@ -49,9 +49,7 @@ export class ApplicantController {
       const savedApplicant = await this.applicantRepository.save(applicant);
       return response.status(201).json(savedApplicant);
     } catch (error) {
-      return response
-        .status(400)
-        .json({ message: "Error creating applicant", error });
+      return response.status(400).json({ message: "Error creating applicant", error });
     }
   }
 
@@ -86,7 +84,7 @@ export class ApplicantController {
       return response.status(404).json({ message: "Applicant not found" });
     }
 
-    applicantToUpdate = Object.assign(applicantToUpdate, {
+    applicantToUpdate = this.applicantRepository.create({
       firstName,
       lastName,
       email,
@@ -98,9 +96,7 @@ export class ApplicantController {
       const updatedApplicant = await this.applicantRepository.save(applicantToUpdate);
       return response.json(updatedApplicant);
     } catch (error) {
-      return response
-        .status(400)
-        .json({ message: "Error updating applicant", error });
+      return response.status(400).json({ message: "Error updating applicant", error });
     }
   }
 }
