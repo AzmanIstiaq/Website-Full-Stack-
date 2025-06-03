@@ -1,6 +1,10 @@
-import { PrimaryGeneratedColumn, Column, BaseEntity } from "typeorm";
+import { PrimaryGeneratedColumn, Column, CreateDateColumn } from "typeorm";
 
-export abstract class User extends BaseEntity {
+export type UserType = "Lecturer" | "Applicant";
+
+// tabling modeled using week8/activity1 Lab resource 'User.ts'
+
+export abstract class User { // https://orkhan.gitbook.io/typeorm/docs/entity-inheritance
   @PrimaryGeneratedColumn()
   userID: number;
 
@@ -17,7 +21,11 @@ export abstract class User extends BaseEntity {
   userName: string;
 
   @Column()
-  Password: string;
+  password: string;
 
+  @Column({ type: "enum", enum: ["Lecturer", "Applicant"] })
+  userType: UserType;
 
+  @CreateDateColumn()
+  createdAt: Date;
 }

@@ -2,6 +2,8 @@ import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne } f
 import { Lecturer } from "./lecturer.entity";
 import { Application } from "./application.entity";
 
+// tabling modeled using week8/activity1 Lab resource 'User.ts'
+
 @Entity()
 export class Comment {
     @PrimaryGeneratedColumn()

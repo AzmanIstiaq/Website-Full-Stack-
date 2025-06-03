@@ -3,15 +3,17 @@ import { User } from "./user.entity";
 import { Course } from './course.entity';
 import { Comment } from "./comment.entity";
 
-@Entity()
-export class Lecturer extends User {
-  @CreateDateColumn()
-  createdAt: Date;
+// tabling modeled using week8/activity1 Lab resource 'User.ts'
 
-  @ManyToMany(() => Course, course => course.lecturers)
+@Entity()
+export class Lecturer extends User { // https://orkhan.gitbook.io/typeorm/docs/entity-inheritance
+
+  @ManyToMany(() => Course, course => course.lecturers) // rmit assignment discussion board
   courses: Course[];
 
   @OneToMany(() => Comment, comment => comment.lecturer)
   comments: Comment[];
+
+
   
 }

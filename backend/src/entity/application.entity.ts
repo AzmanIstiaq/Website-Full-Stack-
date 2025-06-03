@@ -3,10 +3,12 @@ import { Applicant } from "./applicant.entity";
 import { Course } from "./course.entity";
 import { Comment } from "./comment.entity";
 
+// tabling modeled using week8/activity1 Lab resource 'User.ts'
+
 export type PositionType = "Tutor" | "Lab Assistant";
 export type AvailabilityType = "Full Time" | "Part Time";
 
-@Unique(["applicant", "course"])
+@Unique(["applicant", "course"]) // applicants can only apply for a course once
 @Entity()
 export class Application {
     @PrimaryGeneratedColumn()
@@ -19,10 +21,10 @@ export class Application {
     course: Course;
 
     @Column({ type: "enum", enum: ["Tutor", "Lab Assistant"] })
-    position: "Tutor" | "Lab Assistant";
+    position: PositionType;
 
     @Column({ type: "enum", enum: ["Full Time", "Part Time"] })
-    availability: "Full Time" | "Part Time";
+    availability: AvailabilityType;
 
     @Column("text")
     workExperience: string;
@@ -38,4 +40,5 @@ export class Application {
 
     @OneToMany(() => Comment, comment => comment.application)
     comments: Comment[];
+
 }

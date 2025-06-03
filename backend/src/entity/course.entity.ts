@@ -2,6 +2,8 @@ import { Entity, Column, PrimaryColumn, ManyToMany, JoinTable, OneToMany } from 
 import { Lecturer } from "./lecturer.entity";
 import { Application } from "./application.entity";
 
+// tabling modeled using week8/activity1 Lab resource 'User.ts'
+
 @Entity()
 export class Course {
     @PrimaryColumn()
@@ -14,7 +16,7 @@ export class Course {
     courseName: string;
 
     @ManyToMany(() => Lecturer, lecturer => lecturer.courses)
-    @JoinTable()
+    @JoinTable() // rmit assignment discussion board
     lecturers: Lecturer[];
 
     @OneToMany(() => Application, application => application.course)

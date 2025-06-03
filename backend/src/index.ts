@@ -3,6 +3,9 @@ import express from "express";
 import { AppDataSource } from "./data-source";
 //import userRoutes from "./routes/user.routes";
 import cors from "cors";
+
+// this code is modeled using week8/activity1 Lab resource 'index.ts'
+
 const app = express();
 const PORT = process.env.PORT || 3001;
 
