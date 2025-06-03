@@ -5,7 +5,7 @@ import { Application } from "./application.entity";
 @Entity()
 export class Comment {
     @PrimaryGeneratedColumn()
-    id: number;
+    commentID: number;
 
     @Column("text")
     content: string;

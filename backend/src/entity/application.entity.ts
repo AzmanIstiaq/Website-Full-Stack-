@@ -1,4 +1,4 @@
-import { Entity, Column, PrimaryGeneratedColumn, ManyToOne, Unique, CreateDateColumn } from "typeorm";
+import { Entity, Column, PrimaryGeneratedColumn, ManyToOne, OneToMany, Unique, CreateDateColumn } from "typeorm";
 import { Applicant } from "./applicant.entity";
 import { Course } from "./course.entity";
 import { Comment } from "./comment.entity";
@@ -10,12 +10,12 @@ export type AvailabilityType = "Full Time" | "Part Time";
 @Entity()
 export class Application {
     @PrimaryGeneratedColumn()
-    id: number;
+    applicationID: number;
 
-    @ManyToOne(() => Applicant, applicant => applicant.applications)
+    @ManyToOne(() => Applicant, applicant => applicant.applications, { nullable: false })
     applicant: Applicant;
 
-    @ManyToOne(() => Course, course => course.applications)
+    @ManyToOne(() => Course, course => course.applications, { nullable: false })
     course: Course;
 
     @Column({ type: "enum", enum: ["Tutor", "Lab Assistant"] })

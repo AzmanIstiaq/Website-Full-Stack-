@@ -2,7 +2,7 @@ import { PrimaryGeneratedColumn, Column, BaseEntity } from "typeorm";
 
 export abstract class User extends BaseEntity {
   @PrimaryGeneratedColumn()
-  id: number;
+  userID: number;
 
   @Column()
   firstName: string;
@@ -18,5 +18,6 @@ export abstract class User extends BaseEntity {
 
   @Column()
   Password: string;
+
 
 }
