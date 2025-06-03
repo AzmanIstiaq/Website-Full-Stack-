@@ -10,9 +10,9 @@ export class CourseController {
 
   //gets all courses
 
-  async all(request: Request, response: Response) {
+  async getAll(request: Request, response: Response) {
     const courses = await this.courseRepository.find({
-      relations: ["lecturers"],
+      relations: ["lecturers"]
     });
 
     return response.json(courses);
@@ -20,7 +20,7 @@ export class CourseController {
 
   // gets a course
 
-  async one(request: Request, response: Response) {
+  async getOne(request: Request, response: Response) {
     const { courseCode, semesterYear } = request.params;
 
     const course = await this.courseRepository.findOne({

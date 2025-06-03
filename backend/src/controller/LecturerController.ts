@@ -9,7 +9,7 @@ export class LecturerController {
 
 // Gets all lecturers
 
-  async all(request: Request, response: Response) {
+  async getAll(request: Request, response: Response) {
     const lecturers = await this.lecturerRepository.find();
     return response.json(lecturers);
   }
@@ -17,7 +17,7 @@ export class LecturerController {
   
 // gets a lecturer by their ID
 
-  async one(request: Request, response: Response) {
+  async getOne(request: Request, response: Response) {
     const id = parseInt(request.params.id);
     const lecturer = await this.lecturerRepository.findOne({
       where: { userID: id },
@@ -33,7 +33,7 @@ export class LecturerController {
 
 // creates a new lecturer
 
-  async save(request: Request, response: Response) {
+  async create(request: Request, response: Response) {
     const { firstName, lastName, email, userName, password, courses } = request.body;
 
     const lecturer = this.lecturerRepository.create({

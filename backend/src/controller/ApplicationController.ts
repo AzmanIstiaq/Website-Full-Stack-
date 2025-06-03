@@ -15,7 +15,7 @@ export class ApplicationController {
 
   async getAll(request: Request, response: Response) {
     const applications = await this.applicationRepository.find({
-      relations: ["applicant", "course", "comments"]
+      relations: ["applicant", "course", "comments"] // https://stackoverflow.com/questions/59031198/typeorm-how-to-get-relations-of-relations
     });
     return response.json(applications);
   }

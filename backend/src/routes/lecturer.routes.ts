@@ -1,0 +1,29 @@
+import { Router } from "express";
+import { LecturerController } from "../controller/LecturerController";
+
+// routes file modeled using week8/activity1 Lab resource 'user.routes.ts'
+
+const router = Router();
+const lecturerController = new LecturerController();
+
+router.get("/lecturers", async (req, res) => {
+  await lecturerController.getAll(req, res);
+});
+
+router.get("/lecturers/:id", async (req, res) => {
+  await lecturerController.getOne(req, res);
+});
+
+router.post("/lecturers", async (req, res) => {
+  await lecturerController.create(req, res);
+});
+
+router.put("/lecturers/:id", async (req, res) => {
+  await lecturerController.update(req, res);
+});
+
+router.delete("/lecturers/:id", async (req, res) => {
+  await lecturerController.remove(req, res);
+});
+
+export default router;
