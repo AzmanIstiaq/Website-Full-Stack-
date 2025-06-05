@@ -34,24 +34,25 @@ export class ApplicantController {
  
  // creates a new applicant
 
-  async create(request: Request, response: Response) {
-    const { firstName, lastName, email, userName, password } = request.body;
+async create(request: Request, response: Response) {
+  const { firstName, lastName, email, userName, password } = request.body;
 
-    const applicant = this.applicantRepository.create({
-      firstName,
-      lastName,
-      email,
-      userName,
-      password,
-    });
+  const applicant = this.applicantRepository.create({
+    firstName,
+    lastName,
+    email,
+    userName,
+    password,
+    userType: "Applicant"
+  });
 
-    try {
-      const savedApplicant = await this.applicantRepository.save(applicant);
-      return response.status(201).json(savedApplicant);
-    } catch (error) {
-      return response.status(400).json({ message: "Error creating applicant", error });
-    }
+  try {
+    const savedApplicant = await this.applicantRepository.save(applicant);
+    return response.status(201).json(savedApplicant);
+  } catch (error) {
+    return response.status(400).json({ message: "Error creating applicant", error });
   }
+}
 
 
    // removes an applicant by ID
@@ -90,6 +91,7 @@ export class ApplicantController {
       email,
       userName,
       password,
+      userType: "Applicant"
     });
 
     try {

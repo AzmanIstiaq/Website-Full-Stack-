@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "../context/Authentication";
 import { useRouter } from "next/router";
 import Head from "next/head";
 
-type UserType = "applicant" | "lecturer" | null;
+type UserType = "Applicant" | "Lecturer" | null;
 
 export default function LoginPage() {
   const [userType, setUserType] = useState<UserType>(null);
@@ -14,6 +14,11 @@ export default function LoginPage() {
 
   const { login } = useAuth();
   const router = useRouter();
+
+  useEffect(() => {
+    const urlUserType = router.query.userType ?? null;
+    setUserType(urlUserType as UserType);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,13 +62,13 @@ export default function LoginPage() {
               <h1 className="text-2xl font-bold mb-10">Select your Login Portal</h1>
               <div className="flex flex-col sm:flex-row justify-center gap-6">
                 <button
-                  onClick={() => handleSelect("applicant")}
+                  onClick={() => handleSelect("Applicant")}
                   className="bg-teal-600 text-white text-lg font-bold py-6 px-8 rounded-xl hover:bg-teal-700 w-full transition hover:cursor-pointer"
                 >
                   Applicant Account
                 </button>
                 <button
-                  onClick={() => handleSelect("lecturer")}
+                  onClick={() => handleSelect("Lecturer")}
                   className="bg-indigo-600 text-white text-lg font-bold py-6 px-8 rounded-xl hover:bg-indigo-700 w-full transition hover:cursor-pointer"
                 >
                   Lecturer Account
@@ -78,12 +83,11 @@ export default function LoginPage() {
         {userType && (
 
           <div
-            className={`transition-transform duration-215 ease-in-out origin-center ${animateForm ? "scale-100" : "scale-94"
-              }`}
-          > {/* https://stackoverflow.com/questions/69874496/tailwindcss-animations-on-conditionally-rendered-components-in-react */}
+            className={`transition-transform duration-215 ease-in-out origin-center ${animateForm ? "scale-100" : "scale-94"}`}>
+            {/* https://stackoverflow.com/questions/69874496/tailwindcss-animations-on-conditionally-rendered-components-in-react */}
             <div className="max-w-xl mx-auto bg-white shadow-md p-10 rounded-md text-center relative overflow-hidden">
               <h1 className="text-2xl font-bold mb-6">
-                {userType === "applicant" ? "Applicant" : "Lecturer"} Login
+                {userType === "Applicant" ? "Applicant" : "Lecturer"} Login
               </h1>
 
               <form onSubmit={handleSubmit} className="text-left">

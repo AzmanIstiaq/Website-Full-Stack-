@@ -1,11 +1,15 @@
 import Head from "next/head";
+import Link from "next/link";
 import { useState } from "react";
+import { applicantApi, lecturerApi } from "../services/api";
 
 type UserType = "Applicant" | "Lecturer" | null;
 
 export default function SignupPage() {
     const [userType, setUserType] = useState<UserType>(null);
     const [animateForm, setAnimateForm] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [registrationSuccess, setRegistrationSuccess] = useState(false);
     const [formData, setFormData] = useState({
         firstName: "",
         lastName: "",
@@ -18,6 +22,27 @@ export default function SignupPage() {
         setUserType(type);
         // https://stackoverflow.com/questions/69874496/tailwindcss-animations-on-conditionally-rendered-components-in-react
         setTimeout(() => setAnimateForm(true), 10);
+    };
+
+    const handleCreateUser = async (e: React.FormEvent) => {
+        e.preventDefault();
+        try {
+            if (userType === "Applicant") {
+                await applicantApi.createApplicant(formData);
+            } else if (userType === "Lecturer") {
+                await lecturerApi.createLecturer(formData);
+            }
+            setFormData({
+                firstName: "",
+                lastName: "",
+                email: "",
+                userName: "",
+                password: "",
+            });
+            setRegistrationSuccess(true);
+        } catch (err) {
+            setError("Failed to create user: " + err);
+        }
     };
 
     const handleBack = () => {
@@ -37,7 +62,7 @@ export default function SignupPage() {
             </Head>
 
             <div className="bg-gray-50 min-h-screen font-[Trebuchet_MS] py-20 px-4">
-                {!userType && (
+                {!userType && !registrationSuccess && (
                     <div className="max-w-xl mx-auto bg-white shadow-md p-10 rounded-md text-center">
                         <h1 className="text-2xl font-bold mb-10">Register an Account</h1>
                         <div className="flex flex-col gap-6">
@@ -57,7 +82,7 @@ export default function SignupPage() {
                     </div>
                 )}
 
-                {userType && (
+                {userType && !registrationSuccess && (
                     <div className={`transition-transform duration-215 ease-in-out origin-center ${animateForm ? "scale-100" : "scale-94"}`}>
                         {/* https://stackoverflow.com/questions/69874496/tailwindcss-animations-on-conditionally-rendered-components-in-react */}
                         <div className="max-w-xl mx-auto bg-white shadow-md p-10 rounded-md text-center">
@@ -65,7 +90,7 @@ export default function SignupPage() {
                                 Register a{userType === "Applicant" ? "n Applicant" : " Lecturer"} Account
                             </h1>
 
-                            <form className="text-left">
+                            <form onSubmit={handleCreateUser} className="text-left">
                                 <div className="flex gap-4 mb-4">
                                     <div className="w-1/2">
                                         <label className="block text-gray-700 text-sm font-bold mb-2">
@@ -151,6 +176,20 @@ export default function SignupPage() {
                                 </button>
                             </div>
                         </div>
+                    </div>
+                )}
+
+                {registrationSuccess && userType && (
+                    <div className="max-w-xl mx-auto bg-white shadow-md p-10 rounded-md text-center">
+                        <h1 className="text-2xl font-bold mb-6">
+                            You have successfully registered a{userType === "Applicant" ? "n Applicant" : " Lecturer"} account!
+                        </h1>
+                        <Link
+                            href={{ pathname: "/login", query: { userType } }}
+                            className="text-teal-600 font-bold hover:text-teal-800"
+                        >
+                            Click here to log in →
+                        </Link>
                     </div>
                 )}
             </div>

@@ -42,6 +42,7 @@ export class LecturerController {
       email,
       userName,
       password,
+      userType: "Lecturer",
       courses
     });
 
@@ -91,6 +92,7 @@ export class LecturerController {
       email,
       userName,
       password,
+      userType: "Applicant",
       courses
     });
 
