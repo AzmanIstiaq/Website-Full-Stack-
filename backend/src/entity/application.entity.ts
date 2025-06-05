@@ -6,7 +6,7 @@ import { Comment } from "./comment.entity";
 export type PositionType = "Tutor" | "Lab Assistant";
 export type AvailabilityType = "Full Time" | "Part Time";
 
-@Unique(["applicant", "course"])
+@Unique(["applicant", "course"]) // applicants can only apply for a course once
 @Entity()
 export class Application {
     @PrimaryGeneratedColumn()

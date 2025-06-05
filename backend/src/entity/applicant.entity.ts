@@ -6,8 +6,6 @@ import { Application } from "./application.entity";
 
 @Entity()
 export class Applicant extends User { // https://orkhan.gitbook.io/typeorm/docs/entity-inheritance
-    @CreateDateColumn()
-    createdAt: Date;
     
     @OneToMany(() => Application, (application) => application.applicant)
     applications: Application[];

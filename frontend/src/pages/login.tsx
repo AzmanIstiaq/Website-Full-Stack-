@@ -3,12 +3,15 @@ import { useAuth } from "../context/Authentication";
 import { useRouter } from "next/router";
 import Head from "next/head";
 
-// code snippets below modelled using week4/activity3 Lab resource 'login.tsx'
+type UserType = "applicant" | "lecturer" | null;
 
 export default function LoginPage() {
+  const [userType, setUserType] = useState<UserType>(null);
+  const [animateForm, setAnimateForm] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+
   const { login } = useAuth();
   const router = useRouter();
 
@@ -24,63 +27,124 @@ export default function LoginPage() {
     }
   };
 
+  const handleSelect = (type: UserType) => {
+    setUserType(type);
+    // https://stackoverflow.com/questions/69874496/tailwindcss-animations-on-conditionally-rendered-components-in-react 
+    setTimeout(() => setAnimateForm(true), 10);
+  };
+
+  const handleBack = () => {
+    setAnimateForm(false);
+    setUserType(null);
+    setUsername("");
+    setPassword("");
+    setError("");
+  };
+
   return (
     <>
       <Head>
         <title>Login | The School of Excellence</title>
-        <meta name="description" content="Login to my profile" />
+        <meta name="description" content="Login to your portal" />
       </Head>
 
-      <div className=" bg-gray-50 min-h-[calc(100vh-160px)] font-[Trebuchet_MS] ">
-        <div className="pt-10 flex justify-center bg-gray-100 container mx-auto min-h-[calc(100vh-160px)] mb-20 shadow-lg">
-          <h1 className="text-2xl font-bold mb-6 text-center absolute">Welcome</h1>
-          <div className=" mt-15 bg-white p-8 shadow-md w-75 h-70">
+      <div className="bg-gray-50 min-h-screen font-[Trebuchet_MS] py-20 px-4">
 
 
-            <form onSubmit={handleSubmit}>
-              <div className="mb-4">
-                <label className="block text-gray-700 text-sm font-bold mb-2">
-                  Username
-                </label>
-                <input
-                  type="text"
-                  data-testid="inputUsername"
-                  value={username}
-                  onChange={(e) => { setUsername(e.target.value); setError("") }}
-                  className="shadow appearance-none border border-gray-300 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                  required
-                />
+        {!userType && (
+          <>
+            <div className="max-w-xl mx-auto bg-white shadow-md p-10 rounded-md text-center relative overflow-hidden">
+              <h1 className="text-2xl font-bold mb-10">Select your Login Portal</h1>
+              <div className="flex flex-col sm:flex-row justify-center gap-6">
+                <button
+                  onClick={() => handleSelect("applicant")}
+                  className="bg-teal-600 text-white text-lg font-bold py-6 px-8 rounded-xl hover:bg-teal-700 w-full transition hover:cursor-pointer"
+                >
+                  Applicant Account
+                </button>
+                <button
+                  onClick={() => handleSelect("lecturer")}
+                  className="bg-indigo-600 text-white text-lg font-bold py-6 px-8 rounded-xl hover:bg-indigo-700 w-full transition hover:cursor-pointer"
+                >
+                  Lecturer Account
+                </button>
               </div>
-              <div className="mb-6">
-                <label className="block text-gray-700 text-sm font-bold mb-2">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  data-testid="inputPassword"
-                  value={password}
-                  onChange={(e) => { setPassword(e.target.value); setError("") }}
-                  className="shadow appearance-none border border-gray-300 rounded w-full py-2 px-3 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline"
-                  required
-                />
-              </div>
-              <button
-                type="submit"
-                className="bg-teal-500 hover:bg-teal-700 hover:cursor-pointer text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full"
-              >
-                Login
-              </button>
-            </form>
+            </div>
 
-            {error && (
-              <div className="bg-red-100 border border-red-400 text-center text-red-700 px-4 py-3 rounded mt-10">
-                {error}
+
+          </>
+        )}
+
+        {userType && (
+
+          <div
+            className={`transition-transform duration-215 ease-in-out origin-center ${animateForm ? "scale-100" : "scale-94"
+              }`}
+          > {/* https://stackoverflow.com/questions/69874496/tailwindcss-animations-on-conditionally-rendered-components-in-react */}
+            <div className="max-w-xl mx-auto bg-white shadow-md p-10 rounded-md text-center relative overflow-hidden">
+              <h1 className="text-2xl font-bold mb-6">
+                {userType === "applicant" ? "Applicant" : "Lecturer"} Login
+              </h1>
+
+              <form onSubmit={handleSubmit} className="text-left">
+                <div className="mb-4">
+                  <label className="block text-gray-700 text-sm font-bold mb-2">
+                    Username
+                  </label>
+                  <input
+                    type="text"
+                    data-testid="inputUsername"
+                    value={username}
+                    onChange={(e) => {
+                      setUsername(e.target.value);
+                      setError("");
+                    }}
+                    className="shadow appearance-none border border-gray-300 rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline"
+                    required
+                  />
+                </div>
+
+                <div className="mb-6">
+                  <label className="block text-gray-700 text-sm font-bold mb-2">
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    data-testid="inputPassword"
+                    value={password}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      setError("");
+                    }}
+                    className="shadow appearance-none border border-gray-300 rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline"
+                    required
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="bg-teal-500 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded w-full hover:cursor-pointer"
+                >
+                  Login
+                </button>
+              </form>
+
+              {error && (
+                <div className="bg-red-100 border border-red-400 text-center text-red-700 px-4 py-3 rounded mt-6">
+                  {error}
+                </div>
+              )}
+
+              <div className="mt-6 text-sm text-teal-600 hover:text-teal-800 underline text-center">
+                <button onClick={handleBack} className="hover:cursor-pointer">
+                  ↵ Back to select portal
+                </button>
               </div>
-            )}
+            </div>
           </div>
-
-        </div>
+        )}
       </div>
+
     </>
   );
 }

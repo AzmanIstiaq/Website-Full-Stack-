@@ -16,7 +16,7 @@ export const AppDataSource = new DataSource({
   username: "S3755066",
   password: "S3755066",
   database: "S3755066",
-  synchronize: false,
+  synchronize: true,
   logging: true,
   entities: [User, Lecturer, Applicant, Course, Application, Comment],
   migrations: [],
