@@ -1,24 +1,28 @@
-import { Entity, Column, PrimaryColumn, ManyToMany, JoinTable, OneToMany } from "typeorm";
+import { Entity, PrimaryGeneratedColumn, Column, Unique, ManyToMany, JoinTable, OneToMany } from "typeorm";
 import { Lecturer } from "./lecturer.entity";
 import { Application } from "./application.entity";
 
 // tabling modeled using week8/activity1 Lab resource 'User.ts'
 
 @Entity()
+@Unique(["courseCode", "semesterYear"]) // courseCode and semesterYear combination must be unique
 export class Course {
-    @PrimaryColumn()
-    courseCode: string;
+  @PrimaryGeneratedColumn()
+  courseID: number;
 
-    @PrimaryColumn()
-    semesterYear: string;
+  @Column()
+  courseCode: string;
 
-    @Column()
-    courseName: string;
+  @Column()
+  semesterYear: string;
 
-    @ManyToMany(() => Lecturer, lecturer => lecturer.courses)
-    @JoinTable() // rmit assignment discussion board
-    lecturers: Lecturer[];
+  @Column()
+  courseName: string;
 
-    @OneToMany(() => Application, application => application.course)
-    applications: Application[];
+  @ManyToMany(() => Lecturer, lecturer => lecturer.courses)
+  @JoinTable() // rmit assignment discussion board
+  lecturers: Lecturer[];
+
+  @OneToMany(() => Application, application => application.course)
+  applications: Application[];
 }

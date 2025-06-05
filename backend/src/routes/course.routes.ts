@@ -10,7 +10,7 @@ router.get("/courses", async (req, res) => {
   await courseController.getAll(req, res);
 });
 
-router.get("/courses/:courseCode/:semesterYear", async (req, res) => {
+router.get("/courses/:id", async (req, res) => {
   await courseController.getOne(req, res);
 });
 

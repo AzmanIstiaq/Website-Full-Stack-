@@ -1,11 +1,18 @@
 import Head from "next/head";
 import { useState } from "react";
 
-type UserType = "applicant" | "lecturer" | null;
+type UserType = "Applicant" | "Lecturer" | null;
 
 export default function SignupPage() {
     const [userType, setUserType] = useState<UserType>(null);
     const [animateForm, setAnimateForm] = useState(false);
+    const [formData, setFormData] = useState({
+        firstName: "",
+        lastName: "",
+        email: "",
+        userName: "",
+        password: ""
+    });
 
     const handleUserTypeSelect = (type: UserType) => {
         setUserType(type);
@@ -16,6 +23,10 @@ export default function SignupPage() {
     const handleBack = () => {
         setAnimateForm(false);
         setUserType(null);
+    };
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
     return (
@@ -31,13 +42,13 @@ export default function SignupPage() {
                         <h1 className="text-2xl font-bold mb-10">Register an Account</h1>
                         <div className="flex flex-col gap-6">
                             <button
-                                onClick={() => handleUserTypeSelect("applicant")}
+                                onClick={() => handleUserTypeSelect("Applicant")}
                                 className="hover:cursor-pointer bg-teal-600 text-white text-lg font-bold py-5 px-6 rounded hover:bg-teal-700 transition"
                             >
                                 Register as an Applicant
                             </button>
                             <button
-                                onClick={() => handleUserTypeSelect("lecturer")}
+                                onClick={() => handleUserTypeSelect("Lecturer")}
                                 className="hover:cursor-pointer bg-indigo-600 text-white text-lg font-bold py-5 px-6 rounded hover:bg-indigo-700 transition"
                             >
                                 Register as a Lecturer
@@ -47,21 +58,66 @@ export default function SignupPage() {
                 )}
 
                 {userType && (
-                    <div
-                        className={`transition-transform duration-215 ease-in-out origin-center ${animateForm ? "scale-100" : "scale-94"}`}
-                    >  {/* https://stackoverflow.com/questions/69874496/tailwindcss-animations-on-conditionally-rendered-components-in-react */}
+                    <div className={`transition-transform duration-215 ease-in-out origin-center ${animateForm ? "scale-100" : "scale-94"}`}>
+                        {/* https://stackoverflow.com/questions/69874496/tailwindcss-animations-on-conditionally-rendered-components-in-react */}
                         <div className="max-w-xl mx-auto bg-white shadow-md p-10 rounded-md text-center">
                             <h1 className="text-2xl font-bold mb-6">
-                                Register a{userType === "applicant" ? "n Applicant" : " Lecturer"} Account
+                                Register a{userType === "Applicant" ? "n Applicant" : " Lecturer"} Account
                             </h1>
 
                             <form className="text-left">
+                                <div className="flex gap-4 mb-4">
+                                    <div className="w-1/2">
+                                        <label className="block text-gray-700 text-sm font-bold mb-2">
+                                            First Name
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="firstName"
+                                            value={formData.firstName}
+                                            onChange={handleChange}
+                                            className="shadow appearance-none border border-gray-300 rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline"
+                                            required
+                                        />
+                                    </div>
+                                    <div className="w-1/2">
+                                        <label className="block text-gray-700 text-sm font-bold mb-2">
+                                            Last Name
+                                        </label>
+                                        <input
+                                            type="text"
+                                            name="lastName"
+                                            value={formData.lastName}
+                                            onChange={handleChange}
+                                            className="shadow appearance-none border border-gray-300 rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline"
+                                            required
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="mb-4">
+                                    <label className="block text-gray-700 text-sm font-bold mb-2">
+                                        Email
+                                    </label>
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        className="shadow appearance-none border border-gray-300 rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline"
+                                        required
+                                    />
+                                </div>
+
                                 <div className="mb-4">
                                     <label className="block text-gray-700 text-sm font-bold mb-2">
                                         Username
                                     </label>
                                     <input
                                         type="text"
+                                        name="userName"
+                                        value={formData.userName}
+                                        onChange={handleChange}
                                         className="shadow appearance-none border border-gray-300 rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline"
                                         required
                                     />
@@ -73,6 +129,9 @@ export default function SignupPage() {
                                     </label>
                                     <input
                                         type="password"
+                                        name="password"
+                                        value={formData.password}
+                                        onChange={handleChange}
                                         className="shadow appearance-none border border-gray-300 rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline"
                                         required
                                     />

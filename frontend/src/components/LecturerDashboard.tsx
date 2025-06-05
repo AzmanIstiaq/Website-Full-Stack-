@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ApplicantForm, APPLICANTS } from "../data/applicantForm";
+import { ApplicantForm, APPLICANTS } from "../types/applicantForm";
 import { useAuth } from "../context/Authentication";
 import ApplicantCard from "./ApplicantCard";
 import LecturerProfile from "./LecturerProfile";

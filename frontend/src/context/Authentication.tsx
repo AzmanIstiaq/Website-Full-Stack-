@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { User, USERS_DATA } from "../data/user";
+import { User, USERS_DATA } from "../types/user";
 import { useRouter } from "next/router";
 //import { useRouter } from 'next/navigation';
 // The code snippets below have been modelled from week4/activity3 Lab resource 'AuthContext.tsx'

@@ -1,5 +1,5 @@
 import RankingInput from "./Ranking";
-import { ApplicantForm } from "../data/applicantForm";
+import { ApplicantForm } from "../types/applicantForm";
 import { useAuth } from "../context/Authentication";
 
 const ApplicantCard = ({ applicant }: { applicant: ApplicantForm }) => {

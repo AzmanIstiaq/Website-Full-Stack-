@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/Authentication";
 import Head from "next/head";
-import { ApplicantForm, APPLICANTS } from "../data/applicantForm";
+import { ApplicantForm, APPLICANTS } from "../types/applicantForm";
 import Image from "next/image";
 import ApplicantCard from "./ApplicantCard";
 

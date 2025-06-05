@@ -9,7 +9,7 @@ import {
     Tooltip,
     Legend,
 } from "chart.js";
-import { ApplicantForm } from "@/data/applicantForm";
+import { ApplicantForm } from "@/types/applicantForm";
 import { label } from "framer-motion/client";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);

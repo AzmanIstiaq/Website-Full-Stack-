@@ -15,7 +15,7 @@ export class ApplicationController {
 
   async getAll(request: Request, response: Response) {
     const applications = await this.applicationRepository.find({
-      relations: ["applicant", "course", "comments"] // https://stackoverflow.com/questions/59031198/typeorm-how-to-get-relations-of-relations
+      relations: ["applicant", "course", "comments"]
     });
     return response.json(applications);
   }
@@ -51,13 +51,12 @@ export class ApplicationController {
     return response.json({ message: "Application removed successfully" });
   }
 
-  // creates an application
-
+  // creates a new application
+  
   async create(request: Request, response: Response) {
     const {
       applicantID,
-      courseCode,
-      semesterYear,
+      courseID,
       position,
       availability,
       workExperience,
@@ -67,10 +66,10 @@ export class ApplicationController {
 
     try {
       const applicant = await this.applicantRepository.findOne({ where: { userID: applicantID } });
-      const course = await this.courseRepository.findOne({ where: { courseCode, semesterYear } });
+      const course = await this.courseRepository.findOne({ where: { courseID } });
 
       if (!applicant || !course) {
-        return response.status(400).json({ message: "Invalid applicant or course" });
+        return response.status(400).json({ message: "Invalid applicant or course information" });
       }
 
       const application = this.applicationRepository.create({
