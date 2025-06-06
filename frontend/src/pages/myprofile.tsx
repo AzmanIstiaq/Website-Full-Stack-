@@ -12,7 +12,7 @@ export default function MyProfilePage() {
     return null;
   }
 
-  if (user.role == "Applicant") {
+  if (user.userType == "Applicant") {
     isApplicant = true;
   } else {
     isApplicant = false;

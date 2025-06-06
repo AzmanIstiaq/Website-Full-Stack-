@@ -53,7 +53,7 @@ export default function ApplicantPage() {
     const result = applicants.filter((applicant) => {
 
       return (
-        applicant.user.includes(user.username)
+        applicant.user.includes(user.userName)
       );
     });
 
@@ -75,7 +75,7 @@ export default function ApplicantPage() {
 
     const newApplicant: ApplicantForm = {
       id: applicants.length + 1,
-      user: user!.username,
+      user: user!.userName,
       course: course,
       position: position,
       availability: availability,
@@ -102,11 +102,11 @@ export default function ApplicantPage() {
   return (
     <>
       <Head>
-        <title>My Profile - {user.role} | TeachTeam</title>
+        <title>My Profile - {user.userType} | TeachTeam</title>
       </Head>
 
       <div className="bg-white container mx-auto px-4 py-8 mb-20">
-        <h1 className="text-3xl font-bold mb-8">Welcome, {user.username}!</h1>
+        <h1 className="text-3xl font-bold mb-8">Welcome, {user.firstName}!</h1>
         <div className="flex container justify-between">
           <div className="bg-white p-6 rounded-lg shadow-md mb-8">
             <h2 className="text-xl font-semibold mb-4">Fill in the form below to apply for a Position.</h2>
@@ -193,8 +193,8 @@ export default function ApplicantPage() {
               />
             </div>
             <h1 className="font-bold underline mt-3 text-center" >My Profile</h1>
-            <h1 className=" mt-3" ><b>Username:</b> {user.username}</h1>
-            <h1 className=" mt-2" ><b>Position:</b> Applicant</h1>
+            <h1 className=" mt-3" ><b>Username:</b> {user.userName}</h1>
+            <h1 className=" mt-2" ><b>Position:</b> {user.userType}</h1>
           </div>
         </div>
         <div>

@@ -7,6 +7,7 @@ import lecturerRoutes from "./routes/lecturer.routes";
 import courseRoutes from "./routes/course.routes";
 import applicationRoutes from "./routes/application.routes";
 import commentRoutes from "./routes/comment.routes";
+import authRoutes from "./routes/auth.routes";
 
 // this code is modeled using week8/activity1 Lab resource 'index.ts'
 
@@ -22,6 +23,7 @@ app.use("/api", lecturerRoutes);
 app.use("/api", courseRoutes);
 app.use("/api", applicationRoutes);
 app.use("/api", commentRoutes);
+app.use("/api", authRoutes);
 
 AppDataSource.initialize()
   .then(() => {

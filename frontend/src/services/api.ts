@@ -7,6 +7,14 @@ export const api = axios.create({
     baseURL: "http://localhost:3001/api",
 });
 
+// authentication api
+export const authApi = {
+    login: async (userName: string, password: string, userType: "Applicant" | "Lecturer") => {
+        const response = await api.post("/login", { userName, password, userType });
+        return response.data;
+    }
+};
+
 // Applicant api
 export const applicantApi = {
     getAllApplicants: async (): Promise<Applicant[]> => { // https://medium.com/@ignatovich.dm/creating-a-type-safe-api-client-with-typescript-and-react-ce1b82bf8b9b
