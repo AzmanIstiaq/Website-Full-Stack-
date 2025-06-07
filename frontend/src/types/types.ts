@@ -23,7 +23,6 @@ export interface Lecturer extends User {
 }
 
 // Course
-
 export interface Course {
     courseID: number;
     courseCode: string;
@@ -34,8 +33,8 @@ export interface Course {
 }
 
 // Application
-export type PositionType = "Tutor" | "Lab Assistant";
-export type AvailabilityType = "Full Time" | "Part Time";
+export type PositionType = "Tutor" | "Lab Assistant" | null;
+export type AvailabilityType = "Full Time" | "Part Time" | null;
 
 export interface Application {
     applicationID: number;
@@ -46,8 +45,19 @@ export interface Application {
     workExperience: string;
     skills: string[];
     academicCredentials: string;
-    createdAt: string;
+    createdAt: Date;
     comments?: Comment[];
+}
+
+// application input
+export interface ApplicationInput {
+    applicantID: number;
+    courseID: number;
+    position: PositionType;
+    availability: AvailabilityType;
+    workExperience: string;
+    skills: string[];
+    academicCredentials: string;
 }
 
 // Comment
@@ -56,6 +66,5 @@ export interface Comment {
     lecturer: Lecturer;
     application: Application;
     content: string;
-    createdAt: string;
+    createdAt: Date;
 }
-

@@ -1,5 +1,5 @@
 import { useAuth } from "../context/Authentication";
-import ApplicantPage from "../components/Applicant";
+import ApplicantDashboard from "../components/ApplicantDashboard";
 import Head from "next/head";
 // import LecturersPage from "./lecturers";
 import LecturerDashboard from "../components/LecturerDashboard";
@@ -25,7 +25,7 @@ export default function MyProfilePage() {
         <meta name="description" content="My Profile" />
       </Head>
       {isApplicant && (
-        <ApplicantPage />
+        <ApplicantDashboard />
       )}
       {!isApplicant && (
         <LecturerDashboard />

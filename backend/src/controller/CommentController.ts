@@ -4,6 +4,8 @@ import { Comment } from "../entity/comment.entity";
 import { Application } from "../entity/application.entity";
 import { Lecturer } from "../entity/lecturer.entity";
 
+// controller modeled using week8/activity1 Lab resource 'UserController.ts'
+
 export class CommentController {
   private commentRepository = AppDataSource.getRepository(Comment);
   private applicationRepository = AppDataSource.getRepository(Application);

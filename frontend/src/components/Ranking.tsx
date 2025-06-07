@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 export type RankingProps = {
   applicantID: number;
-  lecturerID: string;
+  lecturerID: number;
 };
 
 export default function Ranking({ applicantID, lecturerID }: RankingProps) {

@@ -1,16 +1,16 @@
 import { useState, useEffect } from "react";
-import { ApplicantForm, APPLICANTS } from "../types/applicantForm";
 import { useAuth } from "../context/Authentication";
 import ApplicantCard from "./ApplicantCard";
-import LecturerProfile from "./LecturerProfile";
+import Profile from "./Profile";
 import RankBarChart from "@/components/RankBarChart";
+import { Application } from "../types/types";
 // import { useAuth } from "@/context/Authentication";
 
 export default function LecturerDashboard() {
   const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
-  const [applicants, setApplicants] = useState<ApplicantForm[]>([]);
-  const [filteredApplicants, setFilteredApplicants] = useState<ApplicantForm[]>([]);
+  const [applicants, setApplicants] = useState<Application[]>([]);
+  const [filteredApplicants, setFilteredApplicants] = useState<Application[]>([]);
   const [sortCriteria, setSortCriteria] = useState("");
 
   if (!user) {
@@ -35,10 +35,11 @@ export default function LecturerDashboard() {
     const result = applicants.filter((applicant) => {
       const lowercasedSearchTerm = searchTerm.toLowerCase();
       return (
-        applicant.user.toLowerCase().includes(lowercasedSearchTerm) ||
-        applicant.course.toLowerCase().includes(lowercasedSearchTerm) ||
-        applicant.availability.toLowerCase().includes(lowercasedSearchTerm) ||
-        applicant.skills.toLowerCase().includes(lowercasedSearchTerm)
+        applicant.applicant.userName.toLowerCase().includes(lowercasedSearchTerm) ||
+        applicant.course.courseCode.toLowerCase().includes(lowercasedSearchTerm) ||
+        applicant.course.courseName.toLowerCase().includes(lowercasedSearchTerm) ||
+        applicant.availability!.toLowerCase().includes(lowercasedSearchTerm) ||
+        applicant.skills.join(", ").toLowerCase().includes(lowercasedSearchTerm)
       );
     });
 
@@ -46,7 +47,7 @@ export default function LecturerDashboard() {
     if (sortCriteria === "course") {
       result.sort((a, b) => a.course.localeCompare(b.course));
     } else if (sortCriteria === "availability") {
-      result.sort((a, b) => a.availability.localeCompare(b.availability));
+      result.sort((a, b) => a.availability!.localeCompare(b.availability!));
     }
 
     setFilteredApplicants(result);
@@ -81,8 +82,8 @@ export default function LecturerDashboard() {
 
     <div className=" mx-auto container shadow-md ">
       <div className="  p-4 mb-20 ">
-        <h1 className="text-3xl font-bold mb-8 mt-8">Welcome, {user.username}!</h1>
-        <LecturerProfile />
+        <h1 className="text-3xl font-bold mb-8 mt-8">Welcome, {user.userName}!</h1>
+        <Profile />
         <h2 className="mt-5 text-xl font-bold mb-4"> Select Tutor / Lab Assitant Applicants</h2>
 
         {/* Search Bar  */}

@@ -1,20 +1,20 @@
 import RankingInput from "./Ranking";
-import { ApplicantForm } from "../types/applicantForm";
+import { Application } from "../types/types";
 import { useAuth } from "../context/Authentication";
 
-const ApplicantCard = ({ applicant }: { applicant: ApplicantForm }) => {
+const ApplicantCard = ({ applicant }: { applicant: Application }) => {
   const { user } = useAuth();
 
   return (
     <div className="border p-4 mb-4 rounded shadow">
-      <h3 className="font-semibold">{applicant.user}</h3>
-      <p>Course: {applicant.course}</p>
+      <h3 className="font-semibold">{applicant.applicant.firstName} {applicant.applicant.lastName}</h3>
+      <p>Course: {applicant.course.courseCode} {applicant.course.courseName}</p>
       <p>Availability: {applicant.availability}</p>
-      <p>Skills: {applicant.skills}</p>
-      <p>Credentials: {applicant.academicCreds}</p>
+      <p>Skills: {applicant.skills.join(", ")}</p>
+      <p>Credentials: {applicant.academicCredentials}</p>
 
-      {user?.role === "Lecturer" && (
-        <RankingInput applicantID={applicant.id} lecturerID={user.id} />
+      {user?.userType === "Lecturer" && (
+        <RankingInput applicantID={applicant.applicationID} lecturerID={user.userID} />
       )}
     </div>
   );

@@ -27,7 +27,7 @@ export class Application {
     @Column("text")
     workExperience: string;
 
-    @Column("simple-array")
+    @Column("simple-array") // https://orkhan.gitbook.io/typeorm/docs/entities#simple-array-column-type
     skills: string[];
 
     @Column("text")

@@ -4,6 +4,8 @@ import { Applicant } from "../entity/applicant.entity";
 import { Lecturer } from "../entity/lecturer.entity";
 import { Repository } from "typeorm";
 
+// controller modeled using week8/activity1 Lab resource 'UserController.ts'
+
 export class AuthController {
   async login(request: Request, response: Response) {
     const { userName, password, userType } = request.body;
