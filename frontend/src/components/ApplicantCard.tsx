@@ -12,6 +12,7 @@ const ApplicantCard = ({ applicant }: { applicant: Application }) => {
       <p>Availability: {applicant.availability}</p>
       <p>Skills: {applicant.skills.join(", ")}</p>
       <p>Credentials: {applicant.academicCredentials}</p>
+      <p>Position: {applicant.position}</p>
 
       {user?.userType === "Lecturer" && (
         <RankingInput applicantID={applicant.applicationID} lecturerID={user.userID} />

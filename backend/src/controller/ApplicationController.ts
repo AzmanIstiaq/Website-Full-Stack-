@@ -88,4 +88,42 @@ export class ApplicationController {
       return response.status(400).json({ message: "Error creating application", error });
     }
   }
+
+  // filter application
+  async filterApplications(req: Request, res: Response) {
+    const { name, position, availability, skill } = req.query;
+
+    try {
+      let query = this.applicationRepository
+        .createQueryBuilder("application")
+        .leftJoinAndSelect("application.applicant", "applicant");
+
+      if (name) {
+        query.andWhere("applicant.firstName LIKE :name OR applicant.lastName LIKE :name", 
+          { name: `%${name}%` }
+        );
+      }
+
+      if (position) {
+        query.andWhere("application.position = :position", { position });
+      }
+
+      if (availability) {
+        query.andWhere("application.availability = :availability", { availability });
+      }
+
+      if (skill) {
+        query.andWhere("application.skills LIKE :skill", { skill: `%${skill}%` });
+      }
+      
+
+      const filteredApplications = await query.getMany();
+      return res.status(200).json(filteredApplications);
+      } catch (error: any) {
+      return res.status(500).json({
+        message: "Failed to filter applications.",
+        error: error.message || error,
+      });
+    }
+  }
 } 

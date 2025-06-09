@@ -3,7 +3,8 @@ import { AppDataSource } from "../data-source";
 import { Applicant } from "../entity/applicant.entity";
 import { Lecturer } from "../entity/lecturer.entity";
 import { Repository } from "typeorm";
-
+// used to match with hashed password
+import bcrypt from "bcrypt";
 // controller modeled using week8/activity1 Lab resource 'UserController.ts'
 
 export class AuthController {
@@ -19,9 +20,15 @@ export class AuthController {
       return response.status(400).json({ message: "Invalid user type" });
     }
 
-    const user = await repo.findOne({ where: { userName, password } });
+    const user = await repo.findOne({ where: { userName } });
 
     if (!user) {
+      return response.status(401).json({ message: "Username and/or Password incorrect" });
+    }
+
+    // match with hashed password
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
       return response.status(401).json({ message: "Username and/or Password incorrect" });
     }
 

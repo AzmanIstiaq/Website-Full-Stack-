@@ -1,6 +1,8 @@
 import { Request, Response } from "express";
 import { AppDataSource } from "../data-source";
 import { Lecturer } from "../entity/lecturer.entity";
+// used to hash password
+import bcrypt from "bcrypt";
 
 // controller modeled using week8/activity1 Lab resource 'UserController.ts'
 
@@ -36,12 +38,14 @@ export class LecturerController {
   async create(request: Request, response: Response) {
     const { firstName, lastName, email, userName, password, courses } = request.body;
 
+    // used to hash password
+    const hashedPassword = await bcrypt.hash(password, 10);
     const lecturer = this.lecturerRepository.create({
       firstName,
       lastName,
       email,
       userName,
-      password,
+      password: hashedPassword,
       userType: "Lecturer",
       courses
     });
@@ -86,12 +90,15 @@ export class LecturerController {
       return response.status(404).json({ message: "Lecturer not found" });
     }
 
+    // used to hash password
+    const hashedPassword = await bcrypt.hash(password, 10);
+
     lecturerToUpdate = Object.assign(lecturerToUpdate, {
       firstName,
       lastName,
       email,
       userName,
-      password,
+      password: hashedPassword,
       userType: "Applicant",
       courses
     });

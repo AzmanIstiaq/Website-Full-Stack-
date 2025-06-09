@@ -9,15 +9,15 @@ import {
     Tooltip,
     Legend,
 } from "chart.js";
-import { ApplicantForm } from "@/types/applicantForm";
-import { label } from "framer-motion/client";
+import {Application} from "../types/types";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 type Props = {
-    applicants: ApplicantForm[];
+    applicants: Application[];
     // lecturerID: string;
 };
+
 
 export default function ApplicantRankingChart({ applicants }: Props) {
     const [averageRanks, setAverageRanks] = useState<number[]>([]);

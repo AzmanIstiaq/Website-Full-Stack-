@@ -1,7 +1,8 @@
 import { Request, Response } from "express";
 import { AppDataSource } from "../data-source";
 import { Applicant } from "../entity/applicant.entity";
-
+// used to hashPassword
+import bcrypt from "bcrypt";
 // controller modeled using week8/activity1 Lab resource 'UserController.ts'
 
 export class ApplicantController {
@@ -37,12 +38,15 @@ export class ApplicantController {
 async create(request: Request, response: Response) {
   const { firstName, lastName, email, userName, password } = request.body;
 
+  // hashing password
+  const hashedPassword = await bcrypt.hash(password, 10);
+
   const applicant = this.applicantRepository.create({
     firstName,
     lastName,
     email,
     userName,
-    password,
+    password: hashedPassword,
     userType: "Applicant"
   });
 
@@ -85,12 +89,15 @@ async create(request: Request, response: Response) {
       return response.status(404).json({ message: "Applicant not found" });
     }
 
-    applicantToUpdate = this.applicantRepository.create({
+    // hashing password
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    applicantToUpdate = Object.assign(applicantToUpdate, {
       firstName,
       lastName,
       email,
       userName,
-      password,
+      password: hashedPassword,
       userType: "Applicant"
     });
 
