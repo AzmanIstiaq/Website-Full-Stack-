@@ -2,6 +2,7 @@ import { Entity, Column, PrimaryGeneratedColumn, ManyToOne, OneToMany, Unique, C
 import { Applicant } from "./applicant.entity";
 import { Course } from "./course.entity";
 import { Comment } from "./comment.entity";
+import { Rating } from "./rating.entity";
 
 export type PositionType = "Tutor" | "Lab Assistant";
 export type AvailabilityType = "Full Time" | "Part Time";
@@ -38,4 +39,7 @@ export class Application {
 
     @OneToMany(() => Comment, comment => comment.application)
     comments: Comment[];
+
+    @OneToMany(() => Rating, (rating) => rating.application)
+    ratings: Rating[];
 }

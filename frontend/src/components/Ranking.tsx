@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export type RankingProps = {
   applicantID: number;
@@ -10,34 +10,37 @@ export default function Ranking({ applicantID, lecturerID }: RankingProps) {
   const [rank, setRank] = useState("");
   //state to add Comment
   const [comment, setComment] = useState("");
-  //to store the ranking
-  const storageKey = `ranking_${applicantID}_${lecturerID}`;
 
-  //load saved rank from localStorage if available
-  useEffect(() => {
-    const savedData = localStorage.getItem(storageKey);
-    if (savedData) {
-      const parsed = JSON.parse(savedData);
-      setRank(parsed.rank);
-      setComment(parsed.comment);
-    }
-  }, [storageKey]);
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const data = {
-      applicantID,
+      applicationID: applicantID,
       lecturerID,
       rank: Number(rank),
       comment,
     };
-    localStorage.setItem(storageKey, JSON.stringify(data));
-    //Custom Event
-    //Used this as ref: https://dev.to/adrianknapp/managing-application-state-with-custom-events-in-react-a-simple-yet-powerful-approach-ngd#:~:text=Custom%20Events%20are%20part%20of,or%20complex%20state%20management%20libraries.
-    window.dispatchEvent(new Event("rankingUpdated"));
-    alert("Ranking submitted!");
+
+    try {
+      const response = await fetch("http://localhost:3001/api/ratings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to submit ranking");
+      }
+
+      window.dispatchEvent(new Event("rankingUpdated"));
+      alert("Ranking submitted!");
+    } catch (err) {
+      alert("Error: " + (err as Error).message);
+    }
   };
+  
   return (
     <div className="mt-2">
       <form onSubmit={handleSubmit}>

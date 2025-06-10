@@ -6,6 +6,7 @@ import { Course } from "./entity/course.entity";
 import { Application } from "./entity/application.entity";
 import { Comment } from "./entity/comment.entity";
 import { User } from "./entity/user.entity";
+import { Rating } from "./entity/rating.entity";
 
 // this code is modeled using week8/activity1 Lab resource 'data-source.ts'
 
@@ -18,7 +19,7 @@ export const AppDataSource = new DataSource({
   database: "S3755066",
   synchronize: true,
   logging: true,
-  entities: [User, Lecturer, Applicant, Course, Application, Comment],
+  entities: [User, Lecturer, Applicant, Course, Application, Comment, Rating],
   migrations: [],
   subscribers: [],
 });

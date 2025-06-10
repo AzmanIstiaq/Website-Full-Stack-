@@ -22,4 +22,8 @@ router.delete("/applications/:id", async (req, res) => {
   await applicationController.remove(req, res);
 });
 
+router.patch("/applications/:id/rank", async (req, res) => {
+  await applicationController.updateRating(req, res);
+});
+
 export default router;

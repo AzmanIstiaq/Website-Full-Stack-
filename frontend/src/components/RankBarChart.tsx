@@ -23,41 +23,33 @@ export default function ApplicantRankingChart({ applicants }: Props) {
     const [averageRanks, setAverageRanks] = useState<number[]>([]);
 
     useEffect(() => {
-        const calculateAverages = () => {
-            const allKeys = Object.keys(localStorage);
+    const fetchAverages = async () => {
+      try {
+        const response = await fetch("http://localhost:3001/api/ratings/averages");
+        const data: { applicationID: number; avgRank: string }[] = await response.json();
 
-            const averages = applicants.map((applicant) => {
-                const matchingKeys = allKeys.filter((key) =>
-                    key.startsWith(`ranking_${applicant.id}_`)
-                );
+        const rankMap = new Map<number, number>();
+        data.forEach(entry => {
+          rankMap.set(entry.applicationID, parseFloat(entry.avgRank));
+        });
 
-                const ranks: number[] = matchingKeys.map((key) => {
-                    const entry = localStorage.getItem(key);
-                    try {
-                        const parsed = JSON.parse(entry || "{}");
-                        return typeof parsed.rank === "number" ? parsed.rank : 0;
-                    } catch {
-                        return 0;
-                    }
-                });
+        const orderedRanks = applicants.map(app =>
+          rankMap.has(app.applicationID) ? rankMap.get(app.applicationID)! : 0
+        );
 
-                if (ranks.length === 0) return 0;
-                const sum = ranks.reduce((acc, val) => acc + val, 0);
-                return sum / ranks.length;
-            });
-
-            setAverageRanks(averages);
-        };
-        calculateAverages();
-
-        //custom event
-        window.addEventListener("rankingUpdated", calculateAverages);
-        return () => window.removeEventListener("rankingUpdated", calculateAverages);
-    }, [applicants]);
+        setAverageRanks(orderedRanks);
+      } catch (err) {
+        console.error("Failed to fetch average rankings:", err);
+      }
+    };
+    fetchAverages();
+    window.addEventListener("rankingUpdated", fetchAverages);
+    return () => window.removeEventListener("rankingUpdated", fetchAverages);
+  }, [applicants]);
 
 
     const chartData = {
-        labels: applicants.map((a) => a.user),
+        labels: applicants.map((a) => a.applicant.firstName),
         datasets: [
             {
                 label: "Points",

@@ -126,4 +126,25 @@ export class ApplicationController {
       });
     }
   }
+
+  async updateRating(req: Request, res: Response) {
+    const { id } = req.params;
+    const { rating, comment } = req.body;
+
+    try {
+      const appRepo = AppDataSource.getRepository(Application);
+      const application = await appRepo.findOneBy({ applicationID: Number(id) });
+
+      if (!application) {
+        return res.status(404).json({ error: "Application not found" });
+      }
+
+      await appRepo.save(application);
+
+      return res.status(200).json(application);
+    } catch (error) {
+      console.error(error);
+      return res.status(500).json({ error: "Failed to update rating" });
+    }
+  }
 } 
