@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/Authentication";
 import Head from "next/head";
-import Image from "next/image";
 import ApplicantCard from "./ApplicantCard";
 import { Application, ApplicationInput, Course } from "../types/types";
 import { applicationApi } from "../services/api";
@@ -87,7 +86,7 @@ export default function ApplicantDashboard() {
       });
       setSelectedCourseID(null);
     } catch (err) {
-      setError("Failed to submit application.");
+      setError("Failed to submit application." + err);
     }
   };
 
