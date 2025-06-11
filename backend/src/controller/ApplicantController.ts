@@ -38,6 +38,29 @@ export class ApplicantController {
 async create(request: Request, response: Response) {
   const { firstName, lastName, email, userName, password } = request.body;
 
+  // form validation
+  if (!firstName || firstName.trim().length < 2) {
+    return response.status(400).json({ message: "First name must be at least 2 characters long" });
+  }
+
+  if (!lastName || lastName.trim().length < 2) {
+    return response.status(400).json({ message: "Last name must be at least 2 characters long" });
+  }
+
+  if (!userName || userName.trim().length < 2) {
+    return response.status(400).json({ message: "Username must be at least 2 characters long" });
+  }
+
+  const emailRegex = /^[a-zA-Z0-9]+@(?:[a-zA-Z0-9]+\.)+[A-Za-z]+$/; // https://stackoverflow.com/questions/41348459/regex-in-react-email-validation
+  if (!email || !emailRegex.test(email)) { // tests user entered email against validation pattern
+    return response.status(400).json({ message: "Invalid email format" });
+  }
+
+  const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/; // https://stackoverflow.com/questions/43993008/regex-for-validate-password-in-reactjs
+  if (!password || !passwordRegex.test(password)) { // tests user entered password against required regex pattern
+    return response.status(400).json({ message: "Password must be at least 8 characters, include one uppercase, one lowercase, and one number" });
+  }
+
   // hashing password
   const hashedPassword = await bcrypt.hash(password, 10);
 
