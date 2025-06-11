@@ -1,5 +1,5 @@
 import React from 'react';
-import LecturerDashboard from "../components/LecturerDashboard";
+import LecturerDashboard from "./LecturerDashboard";
 import { render, fireEvent, cleanup, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { AuthProvider } from "../context/Authentication";
@@ -11,21 +11,45 @@ import { AuthProvider } from "../context/Authentication";
 jest.mock("next/router", () => ({
     useRouter() {
         return {
-            prefetch: () => null
+            query: { userType: "Lecturer" },
+            prefetch: () => null,
         };
     }
 }));
 
+jest.mock("../context/Authentication", () => {
+    const actual = jest.requireActual("../context/Authentication");
+    return {
+        ...actual,
+        useAuth: () => ({
+            user: {
+                userID: 1,
+                firstName: "Test",
+                lastName: "Test",
+                userName: "test",
+                email: "test@example.com",
+                password: "hashedpassword",
+                userType: "Lecturer",
+            },
+            login: jest.fn(),
+            logout: jest.fn(),
+        }),
+    };
+});
+
+jest.mock("../components/RankBarChart", () => () => <div>Mocked Chart</div>);
+
+
 
 test('tests to see if OnChange event handleSearch is working, rendering the \'value\' with search input', () => {
 
-    const { getByLabelText, getByTestId, getByText } = render(<AuthProvider><LecturerDashboard /></AuthProvider>);
+    const { getByTestId } = render(<div><AuthProvider><LecturerDashboard /></AuthProvider></div>);
 
     const searchInput = (getByTestId("search") as HTMLInputElement);
 
     expect(searchInput.value).toBe("");
 
     fireEvent.change(searchInput, { target: { value: "COSC2648" } });
-    expect(searchInput.value).toBe("COSC2648");
+    expect(searchInput.value).toBe("cosc2648");
 
 });

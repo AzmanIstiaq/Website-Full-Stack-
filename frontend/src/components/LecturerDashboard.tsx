@@ -12,7 +12,7 @@ export default function LecturerDashboard() {
   const [applicants, setApplicants] = useState<Application[]>([]);
   const [filteredApplicants, setFilteredApplicants] = useState<Application[]>([]);
   const [sortCriteria, setSortCriteria] = useState("");
-  
+
   const [showFilter, setShowFilter] = useState(false);
   const [selectedPositions, setSelectedPositions] = useState<string[]>([]);
   const [selectedAvailability, setSelectedAvailability] = useState<string[]>([]);
@@ -26,16 +26,16 @@ export default function LecturerDashboard() {
   // used to fetch information from api
   useEffect(() => {
     const fetchApplicants = async () => {
-    try {
-      const allApplications = await applicationApi.getAllApplications();
-      setApplicants(allApplications);
-      setFilteredApplicants(allApplications); // initialize filteredApplicants too
-    } catch (err) {
-      console.error("Error fetching applicants:", err);
-    }
-  };
+      try {
+        const allApplications = await applicationApi.getAllApplications();
+        setApplicants(allApplications);
+        setFilteredApplicants(allApplications); // initialize filteredApplicants too
+      } catch (err) {
+        console.error("Error fetching applicants:", err);
+      }
+    };
 
-  fetchApplicants();
+    fetchApplicants();
   }, []);
 
   //for search
@@ -51,23 +51,23 @@ export default function LecturerDashboard() {
         applicant.availability!.toLowerCase().includes(lowercasedSearchTerm) ||
         applicant.skills.join(", ").toLowerCase().includes(lowercasedSearchTerm) ||
         applicant.position?.toLocaleLowerCase().includes(lowercasedSearchTerm);
-        
-        // matchedPosition, matchesAvailability and matchesSkills is for the filter menu.
-        const matchesPosition = selectedPositions.length === 0 || (applicant.position && selectedPositions.includes(applicant.position));
-        const matchesAvailability = selectedAvailability.length === 0 || (applicant.availability && selectedAvailability.includes(applicant.availability));
-        const matchesSkills = selectedSkills.length === 0 || selectedSkills.some((skill) => applicant.skills.map((s) => s.toLowerCase()).includes(skill.toLowerCase()));
 
-        return matchesSearch && matchesPosition && matchesAvailability && matchesSkills;
-    
+      // matchedPosition, matchesAvailability and matchesSkills is for the filter menu.
+      const matchesPosition = selectedPositions.length === 0 || (applicant.position && selectedPositions.includes(applicant.position));
+      const matchesAvailability = selectedAvailability.length === 0 || (applicant.availability && selectedAvailability.includes(applicant.availability));
+      const matchesSkills = selectedSkills.length === 0 || selectedSkills.some((skill) => applicant.skills.map((s) => s.toLowerCase()).includes(skill.toLowerCase()));
+
+      return matchesSearch && matchesPosition && matchesAvailability && matchesSkills;
+
     });
 
     // Sorting after filtering
     if (sortCriteria === "course") {
       result.sort((a, b) =>
-      `${a.course.courseCode} ${a.course.courseName}`.localeCompare(
-        `${b.course.courseCode} ${b.course.courseName}`
-      )
-    );
+        `${a.course.courseCode} ${a.course.courseName}`.localeCompare(
+          `${b.course.courseCode} ${b.course.courseName}`
+        )
+      );
     } else if (sortCriteria === "availability") {
       result.sort((a, b) => (a.availability || "").localeCompare(b.availability || ""));
     }
@@ -86,15 +86,15 @@ export default function LecturerDashboard() {
   // Grouping applicants by course
   // Used ref from: https://stackoverflow.com/questions/49462145/how-to-group-array-of-objects-by-value-in-reactjs-javascript
   const groupApplicantsByCourse = (apps: Application[]) => {
-  return apps.reduce((groups, app) => {
-    const courseKey = `${app.course.courseCode} ${app.course.courseName}`;
-    if (!groups[courseKey]) {
-      groups[courseKey] = [];
-    }
-    groups[courseKey].push(app);
-    return groups;
-  }, {} as Record<string, Application[]>);
-};
+    return apps.reduce((groups, app) => {
+      const courseKey = `${app.course.courseCode} ${app.course.courseName}`;
+      if (!groups[courseKey]) {
+        groups[courseKey] = [];
+      }
+      groups[courseKey].push(app);
+      return groups;
+    }, {} as Record<string, Application[]>);
+  };
 
   // grouping the searched applicants by course
   const groupedApplicants = groupApplicantsByCourse(filteredApplicants);
@@ -112,6 +112,7 @@ export default function LecturerDashboard() {
         {/* Search Bar  */}
         <input
           type="text"
+          data-testid="search"
           placeholder="Search by name, course, availability, or skills"
           value={searchTerm}
           onChange={handleSearch}
@@ -147,7 +148,7 @@ export default function LecturerDashboard() {
 
             {showFilter && (
               <div className="origin-top-right absolute z-10 mt-2 w-[300px] rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 p-4 space-y-4 text-sm max-h-[400px] overflow-y-auto">
-                
+
                 {/* Position Filter */}
                 <div className="mb-4">
                   <strong className="block mb-2">Position</strong>

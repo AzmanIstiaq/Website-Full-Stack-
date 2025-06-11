@@ -10,7 +10,8 @@ afterEach(cleanup);
 jest.mock("next/router", () => ({
     useRouter() {
         return {
-            prefetch: () => null
+            query: { userType: "Applicant" },
+            prefetch: () => null,
         };
     }
 }));
@@ -18,7 +19,7 @@ jest.mock("next/router", () => ({
 
 test('tests to see if OnChange event setUsername and setPassword is working, rendering the \'value\'', () => {
 
-    const { getByLabelText, getByTestId, getByText } = render(<AuthProvider><LoginPage /></AuthProvider>);
+    const { getByTestId } = render(<AuthProvider><LoginPage /></AuthProvider>);
 
     const usernameInput = (getByTestId("inputUsername") as HTMLInputElement);
     const passwordInput = (getByTestId("inputPassword") as HTMLInputElement);

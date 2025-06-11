@@ -26,6 +26,33 @@ export default function SignupPage() {
 
     const handleCreateUser = async (e: React.FormEvent) => {
         e.preventDefault();
+        setError("");
+
+        // form validation
+        if (formData.userName.trim().length < 2) {
+            setError("Username must be at least 2 characters");
+            return;
+        }
+        if (formData.firstName.trim().length < 2) {
+            setError("First name must be at least 2 characters");
+            return;
+        }
+        if (formData.lastName.trim().length < 2) {
+            setError("Last name must be at least 2 characters");
+            return;
+        }
+
+        const emailRegex = /^[a-zA-Z0-9]+@(?:[a-zA-Z0-9]+\.)+[A-Za-z]+$/; // https://stackoverflow.com/questions/41348459/regex-in-react-email-validation
+        if (!emailRegex.test(formData.email)) { // tests user entered email against validation pattern
+            setError("Invalid email format");
+            return;
+        }
+        const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/; // https://stackoverflow.com/questions/43993008/regex-for-validate-password-in-reactjs
+        if (!passwordRegex.test(formData.password)) { // tests user entered password against required regex pattern
+            setError("Password must be at least 8 characters, include one uppercase, lowercase letter, and one number");
+            return;
+        }
+
         try {
             if (userType === "Applicant") {
                 await applicantApi.createApplicant(formData);
@@ -169,7 +196,11 @@ export default function SignupPage() {
                                     Sign Up
                                 </button>
                             </form>
-
+                            {error && (
+                                <div className="text-center ml-20 mr-20 mt-5 border border-red-600 text-red-600 px-4 py-3 rounded ">
+                                    {error}
+                                </div>
+                            )}
                             <div className="mt-6 text-sm text-teal-600 hover:text-teal-800 cursor-pointer underline">
                                 <button onClick={handleBack} className="hover:cursor-pointer">
                                     ↵ Back to select account type
