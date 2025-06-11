@@ -19,10 +19,6 @@ export default function LecturerDashboard() {
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const uniqueSkills = Array.from(new Set(applicants.flatMap(app => app.skills.map(skill => skill.toLowerCase())))).sort();
 
-  if (!user) {
-    return null;
-  }
-
   // used to fetch information from api
   useEffect(() => {
     const fetchApplicants = async () => {
@@ -74,6 +70,10 @@ export default function LecturerDashboard() {
 
     setFilteredApplicants(result);
   }, [searchTerm, selectedAvailability, selectedPositions, selectedSkills, sortCriteria, applicants]);
+
+  if (!user) {
+    return null;
+  }
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value.toLowerCase());

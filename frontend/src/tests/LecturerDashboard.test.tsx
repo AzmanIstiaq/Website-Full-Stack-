@@ -1,10 +1,10 @@
 import React from 'react';
-import LecturerDashboard from "./LecturerDashboard";
-import { render, fireEvent, cleanup, screen } from '@testing-library/react';
+import LecturerDashboard from "../components/LecturerDashboard";
+import { render, fireEvent, cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { AuthProvider } from "../context/Authentication";
 
-
+afterEach(cleanup);
 
 // code inspired from https://stackoverflow.com/questions/76858797/error-invariant-expected-app-router-to-be-mounted-why-this-happened-when-using
 // Mock useRouter:
@@ -37,13 +37,16 @@ jest.mock("../context/Authentication", () => {
     };
 });
 
-jest.mock("../components/RankBarChart", () => () => <div>Mocked Chart</div>);
-
+jest.mock("../components/RankBarChart", () => {
+    const MockedChart = () => <div>Mocked Chart</div>;
+    MockedChart.displayName = "MockedChart"; // fixed a linting build error
+    return MockedChart;
+});
 
 
 test('tests to see if OnChange event handleSearch is working, rendering the \'value\' with search input', () => {
 
-    const { getByTestId } = render(<div><AuthProvider><LecturerDashboard /></AuthProvider></div>);
+    const { getByTestId } = render(<AuthProvider><LecturerDashboard /></AuthProvider>);
 
     const searchInput = (getByTestId("search") as HTMLInputElement);
 

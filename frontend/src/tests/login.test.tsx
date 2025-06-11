@@ -1,6 +1,6 @@
 import React from 'react';
-import LoginPage from './login';
-import { render, fireEvent, cleanup, screen } from '@testing-library/react';
+import LoginPage from '../pages/login';
+import { render, fireEvent, cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { AuthProvider } from "../context/Authentication";
 
