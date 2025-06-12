@@ -1,11 +1,9 @@
 import { gql } from "graphql-tag";
 import { AppDataSource } from "./data-source";
-import { Admin } from "./entities/Admin";
-import { Lecturer } from "./entities/Lecturer";
-import { Course } from "./entities/Course";
-import { Candidate } from "./entities/Candidate";
-import { Application } from "./entities/Application";
-import { Applicant } from "./entities/Applicant";
+import { Course } from "./entities/course.entity";
+import { Lecturer } from "./entities/lecturer.entity";
+import { Applicant } from "./entities/applicant.entity";
+import { Application } from "./entities/application.entity";
 
 export const typeDefs = gql`
   type Applicant {
@@ -15,92 +13,68 @@ export const typeDefs = gql`
     email: String!
   }
 
+  type Course {
+    courseID: ID!
+    courseCode: String!
+    courseName: String!
+    semesterYear: String!
+    lecturers: [Lecturer]
+  }
+
+  type Lecturer {
+    userID: ID!
+    name: String!
+    email: String!
+  }
+
   type Application {
     applicationID: ID!
     applicant: Applicant!
     course: Course
     position: String
     availability: String
-    skills: String
+    skills: [String]
     academicCredentials: String
     workExperience: String
     createdAt: String
   }
 
-  type Admin {
-    id: ID!
-    username: String!
-  }
-
-  type Lecturer {
-    id: ID!
-    name: String!
-    email: String!
-  }
-
-  type Candidate {
-    id: ID!
-    name: String!
-    blocked: Boolean!
-  }
-
-  type Course {
-    courseID: ID!
-    courseCode: String!
-    courseName: String!
-    semesterYear: String!
-    candidates: [Candidate]
-  }
-
   type Query {
-    selectedCandidatesByCourse(courseId: ID!): [Candidate]
-    candidatesInMoreThanThreeCourses: [Candidate]
-    unselectedCandidates: [Candidate]
     filterApplications(
       name: String
       sessionType: String
       availability: String
       skill: String
     ): [Application]
+
+    selectedCandidatesByCourse: [CourseWithSelectedCandidates!]!
+    candidatesInMoreThanThreeCourses: [Applicant]
+    unselectedCandidates: [Applicant]
   }
 
   type Mutation {
     login(username: String!, password: String!): String
-    assignLecturer(courseId: ID!, lecturerId: ID!): Course
+
     addCourse(courseCode: String!, courseName: String!, semesterYear: String!): Course
     deleteCourse(id: ID!): Boolean
-    blockCandidate(candidateId: ID!): Boolean
-    unblockCandidate(candidateId: ID!): Boolean
+
+    assignLecturer(courseID: ID!, lecturerUserID: ID!): Boolean
+
+    blockCandidate(applicantUserID: ID!): Boolean
+    unblockCandidate(applicantUserID: ID!): Boolean
   }
+  
+
+  type CourseWithSelectedCandidates {
+    course: Course!
+    selectedCandidates: [Applicant!]!
+  }
+
 `;
+
 
 export const resolvers = {
   Query: {
-    selectedCandidatesByCourse: async (_: any, { courseId }: any) => {
-      const course = await AppDataSource.getRepository(Course).findOne({
-        where: { courseID: courseId },
-        relations: ["candidates"],
-      });
-      return course?.candidates || [];
-    },
-
-    candidatesInMoreThanThreeCourses: async () => {
-      return await AppDataSource.getRepository(Candidate)
-        .createQueryBuilder("candidate")
-        .leftJoin("candidate.courses", "course")
-        .groupBy("candidate.id")
-        .having("COUNT(course.courseID) > 3")
-        .getMany();
-    },
-
-    unselectedCandidates: async () => {
-      return await AppDataSource.getRepository(Candidate)
-        .createQueryBuilder("candidate")
-        .leftJoin("candidate.courses", "course")
-        .where("course.courseID IS NULL")
-        .getMany();
-    },
-
     filterApplications: async (_: any, { name, sessionType, availability, skill }: any) => {
       const qb = AppDataSource.getRepository(Application).createQueryBuilder("app")
         .leftJoinAndSelect("app.applicant", "applicant")
@@ -111,33 +85,96 @@ export const resolvers = {
           name: `%${name}%`,
         });
       }
+
       if (sessionType) {
-        qb.andWhere("app.position LIKE :sessionType", { sessionType: `%${sessionType}%` });
+        qb.andWhere("app.position LIKE :sessionType", {
+          sessionType: `%${sessionType}%`,
+        });
       }
+
       if (availability) {
-        qb.andWhere("app.availability LIKE :availability", { availability: `%${availability}%` });
+        qb.andWhere("app.availability LIKE :availability", {
+          availability: `%${availability}%`,
+        });
       }
+
       if (skill) {
-        qb.andWhere("app.skills LIKE :skill", { skill: `%${skill}%` });
+        qb.andWhere("app.skills LIKE :skill", {
+          skill: `%${skill}%`,
+        });
       }
 
       const results = await qb.getMany();
-      return results.filter(app => app.applicant !== null); // Skip null applicants
+      return results.filter((app) => app.applicant !== null);
+    },
+
+    selectedCandidatesByCourse: async () => {
+      const courseRepo = AppDataSource.getRepository(Course);
+      const applicationRepo = AppDataSource.getRepository(Application);
+
+      const courses = await courseRepo.find();
+      const results = [];
+
+      for (const course of courses) {
+        const applications = await applicationRepo.find({
+          where: { course: { courseID: course.courseID } },
+          relations: ["applicant"],
+        });
+
+        const selectedCandidates = applications.map(app => app.applicant);
+
+        results.push({
+          course,
+          selectedCandidates,
+        });
+      }
+      return results;
+    },
+
+    candidatesInMoreThanThreeCourses: async () => {
+      const result = await AppDataSource
+        .getRepository(Application)
+        .createQueryBuilder("app")
+        .select("app.applicantUserID", "userID")
+        .addSelect("COUNT(DISTINCT app.courseCourseID)", "courseCount")
+        .groupBy("app.applicantUserID")
+        .having("COUNT(DISTINCT app.courseCourseID) > 3")
+        .getRawMany();
+
+      const userIDs = result.map((r) => r.userID);
+      return AppDataSource.getRepository(Applicant).findByIds(userIDs);
+    },
+
+    unselectedCandidates: async () => {
+      const all = await AppDataSource.getRepository(Applicant).find();
+      const selected = await AppDataSource
+        .getRepository(Application)
+        .createQueryBuilder("app")
+        .select("DISTINCT app.applicantUserID", "userID")
+        .getRawMany();
+
+      const selectedIDs = selected.map((r) => r.userID);
+      return all.filter((a) => !selectedIDs.includes(a.userID));
     },
   },
 
   Mutation: {
     login: async (_: any, { username, password }: any) => {
-      if (username === "admin" && password === "admin") {
-        return "admin-login-success";
-      }
-      throw new Error("Invalid credentials");
+  try {
+    if (username === "admin" && password === "admin") {
+      return "admin-login-success";
+    }
+    throw new Error("Invalid credentials");
+  } catch (error) {
+    console.error("Login Error:", error);
+    throw error;
+  }
     },
 
     addCourse: async (_: any, { courseCode, courseName, semesterYear }: any) => {
-      const courseRepo = AppDataSource.getRepository(Course);
-      const course = courseRepo.create({ courseCode, courseName, semesterYear });
-      return await courseRepo.save(course);
+      const repo = AppDataSource.getRepository(Course);
+      const course = repo.create({ courseCode, courseName, semesterYear });
+      return await repo.save(course);
     },
 
     deleteCourse: async (_: any, { id }: any) => {
@@ -145,31 +182,33 @@ export const resolvers = {
       return result.affected === 1;
     },
 
-    // assignLecturer: async (_: any, { courseId, lecturerId }: any) => {
-    //   const courseRepo = AppDataSource.getRepository(Course);
-    //   const lecturerRepo = AppDataSource.getRepository(Lecturer);
-    //   const course = await courseRepo.findOneBy({ courseID: courseId });
-    //   const lecturer = await lecturerRepo.findOneBy({ userID: lecturerId });
-    //   if (!course || !lecturer) throw new Error("Course or lecturer not found");
-    //   course.lecturer = lecturer;
-    //   return await courseRepo.save(course);
-    // },
+    assignLecturer: async (_: any, { courseID, lecturerUserID }: any) => {
+      const courseRepo = AppDataSource.getRepository(Course);
+      const lecturerRepo = AppDataSource.getRepository(Lecturer);
 
-    blockCandidate: async (_: any, { candidateId }: any) => {
-      const repo = AppDataSource.getRepository(Candidate);
-      const candidate = await repo.findOneBy({ id: candidateId });
-      if (!candidate) throw new Error("Candidate not found");
-      candidate.blocked = true;
-      await repo.save(candidate);
+      const course = await courseRepo.findOne({ where: { courseID }, relations: ["lecturers"] });
+      const lecturer = await lecturerRepo.findOneBy({ userID: lecturerUserID });
+      if (!course || !lecturer) return false;
+
+      if (!course.lecturers) course.lecturers = [];
+      course.lecturers.push(lecturer);
+      await courseRepo.save(course);
       return true;
     },
 
-    unblockCandidate: async (_: any, { candidateId }: any) => {
-      const repo = AppDataSource.getRepository(Candidate);
-      const candidate = await repo.findOneBy({ id: candidateId });
-      if (!candidate) throw new Error("Candidate not found");
-      candidate.blocked = false;
-      await repo.save(candidate);
+    blockCandidate: async (_: any, { applicantUserID }: any) => {
+      const applicant = await AppDataSource.getRepository(Applicant).findOneBy({ userID: applicantUserID });
+      if (!applicant) throw new Error("Applicant not found");
+      applicant.blocked = true;
+      await AppDataSource.getRepository(Applicant).save(applicant);
+      return true;
+    },
+
+    unblockCandidate: async (_: any, { applicantUserID }: any) => {
+      const applicant = await AppDataSource.getRepository(Applicant).findOneBy({ userID: applicantUserID });
+      if (!applicant) throw new Error("Applicant not found");
+      applicant.blocked = false;
+      await AppDataSource.getRepository(Applicant).save(applicant);
       return true;
     },
   },

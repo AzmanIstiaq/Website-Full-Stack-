@@ -1,11 +1,10 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
-import { Application } from "./entities/Application";
-import { Admin } from "./entities/Admin";
-import { Lecturer } from "./entities/Lecturer";
-import { Candidate } from "./entities/Candidate";
-import { Course } from "./entities/Course";
-import { Applicant } from "./entities/Applicant";
+import { Application } from "./entities/application.entity";
+import { Lecturer } from "./entities/lecturer.entity";
+import { Course } from "./entities/course.entity";
+import { Applicant } from "./entities/applicant.entity";
+import { User } from "./entities/user.entity";
 
 // this code is modeled using week8/activity1 Lab resource 'data-source.ts'
 
@@ -18,7 +17,7 @@ export const AppDataSource = new DataSource({
   database: "S3755066",
   synchronize: false,
   logging: true,
-  entities: [Admin, Lecturer, Candidate, Course, Application, Applicant],
+  entities: [Lecturer, User, Course, Application, Applicant],
   migrations: [],
   subscribers: [],
 });
