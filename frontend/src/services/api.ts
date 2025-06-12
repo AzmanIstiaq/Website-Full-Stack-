@@ -7,15 +7,16 @@ export const api = axios.create({
     baseURL: "http://localhost:3001/api",
 });
 
+type User = Applicant | Lecturer;
 // authentication api
 export const authApi = {
-    login: async (userName: string, password: string, userType: "Applicant" | "Lecturer"): Promise<{ success: boolean; message?: string; user?: any }> => {
+    login: async (userName: string, password: string, userType: "Applicant" | "Lecturer"): Promise<{ success: boolean; message?: string; user?: User }> => {
         try {
             const response = await api.post("/login", { userName, password, userType });
             return { success: true, user: response.data };
-        } catch (error: any) {
+        } catch (error: unknown) {
             // allows passing backend generated error messages through to frontend.
-            const message = error.response?.data?.message || "Login failed, please try again.";
+            const message = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || "Login failed, please try again."; // formatting solves build error
             return { success: false, message };
         }
     },

@@ -15,9 +15,6 @@ Lecturer Accounts:
 username: andywilliams
 password: Ando23!#
 
-username: sarahjones
-password: SxTeECH1
-
 username: tombates87
 password: IhsGR6D4
 
