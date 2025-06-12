@@ -5,6 +5,8 @@ ER-Diagram.png can be found inside the 'backend' folder. along with models, cont
 HD-part Jest backend tests can be found in backend\src\tests
 backend is set to run on port 3001
 
+Git hub repository: https://github.com/rmit-fsd-2025-s1/s3755066-s4076788-a2
+
 Use the below seeded data to login/interact with our app, or register your own data via /signup
 
 (seeded data)
