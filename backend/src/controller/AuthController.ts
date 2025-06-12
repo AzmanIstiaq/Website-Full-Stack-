@@ -26,6 +26,10 @@ export class AuthController {
       return response.status(401).json({ message: "Username and/or Password incorrect" });
     }
 
+    if (userType === "Applicant" && (user as Applicant).blocked) { // checks if 'Applicant' user has been blocked by admin
+      return response.status(403).json({ message: "Your account has been blocked" });
+    }
+
     // match with hashed password
     const isPasswordValid = await bcrypt.compare(password, user.password);
     if (!isPasswordValid) {

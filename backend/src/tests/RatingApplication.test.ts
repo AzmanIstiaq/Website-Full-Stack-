@@ -23,7 +23,7 @@ describe("POST /api/ratings - create new rating", () => {
     const mockLecturer = { userID: 2 } as Lecturer;
 
     const mockRatingRepo = {
-      findOne: jest.fn().mockResolvedValue(undefined), // no existing rating
+      findOne: jest.fn().mockResolvedValue(undefined), // mocks no existing rating
       create: jest.fn((data) => data),
       save: jest.fn().mockImplementation((rating) => ({
         ...rating,
@@ -32,30 +32,32 @@ describe("POST /api/ratings - create new rating", () => {
     };
 
     const mockAppRepo = {
-      findOneBy: jest.fn().mockResolvedValue(mockApp),
+      findOneBy: jest.fn().mockResolvedValue(mockApp), //mocks findOne function
     };
 
     const mockLecturerRepo = {
-      findOneBy: jest.fn().mockResolvedValue(mockLecturer),
+      findOneBy: jest.fn().mockResolvedValue(mockLecturer), //mocks findOne function
     };
 
+    //mocks repositories
     (AppDataSource.getRepository as jest.Mock).mockImplementation((entity) => {
       const name = entity.name;
       if (name === "Application") return mockAppRepo;
       if (name === "Lecturer") return mockLecturerRepo;
       return mockRatingRepo; 
     });
-
+    // initializes express 
     const app = express();
     app.use(express.json());
 
+    //uses actual RatingController API for test
     const controller = new RatingController();
     app.post("/api/ratings", async (req, res) => {
       await controller.create(req, res);
     });
 
     const response = await request(app)
-      .post("/api/ratings")
+      .post("/api/ratings") //API route
       .send({ // rating submission details
         applicationID: 1,
         lecturerID: 2,
@@ -63,15 +65,15 @@ describe("POST /api/ratings - create new rating", () => {
         comment: "Good application",
       });
       // expected responses
-    expect(response.status).toBe(201);
+    expect(response.status).toBe(201); //expects success outcome
     expect(response.body).toEqual(expect.objectContaining({
       id: 1,
       rank: 6,
       comment: "Good application",
     }));
     
-    expect(mockRatingRepo.save).toHaveBeenCalled();
+    expect(mockRatingRepo.save).toHaveBeenCalled(); //if success function should be called
     expect(mockAppRepo.findOneBy).toHaveBeenCalledWith({ applicationID: 1 });
-    expect(mockLecturerRepo.findOneBy).toHaveBeenCalledWith({ userID: 2 });
+    expect(mockLecturerRepo.findOneBy).toHaveBeenCalledWith({ userID: 2 }); 
   });
 });

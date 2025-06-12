@@ -9,10 +9,16 @@ export const api = axios.create({
 
 // authentication api
 export const authApi = {
-    login: async (userName: string, password: string, userType: "Applicant" | "Lecturer") => {
-        const response = await api.post("/login", { userName, password, userType });
-        return response.data;
-    }
+    login: async (userName: string, password: string, userType: "Applicant" | "Lecturer"): Promise<{ success: boolean; message?: string; user?: any }> => {
+        try {
+            const response = await api.post("/login", { userName, password, userType });
+            return { success: true, user: response.data };
+        } catch (error: any) {
+            // allows passing backend generated error messages through to frontend.
+            const message = error.response?.data?.message || "Login failed, please try again.";
+            return { success: false, message };
+        }
+    },
 };
 
 // Applicant api

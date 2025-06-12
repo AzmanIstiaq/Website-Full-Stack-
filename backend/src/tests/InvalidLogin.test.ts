@@ -39,7 +39,7 @@ describe("POST /api/login with wrong user data", () => {
         userType: "Applicant",
       });
 
-    expect(response.status).toBe(401);
+    expect(response.status).toBe(401); // 401 error return
     expect(response.body).toEqual({ message: "Username and/or Password incorrect" });
   });
 });

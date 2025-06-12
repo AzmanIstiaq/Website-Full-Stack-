@@ -17,16 +17,16 @@ jest.mock("../data-source", () => {
   };
 });
 
-describe("POST /api/applications (integration with Express)", () => {
-  it("should submit an application with mocked controller in Express", async () => {
+describe("POST /api/applications", () => {
+  it("should submit an application with mocked controller", async () => {
     const mockApplicant = { userID: 1 };
-    const mockCourse = {
+    const mockCourse = { // fills mock course data
       courseID: 1,
       courseCode: "COSC2648",
       semesterYear: "Semester 2 2025"
     };
 
-    const mockSavedApp = {
+    const mockSavedApp = { // fills mock application data
       applicationID: 1,
       applicant: mockApplicant,
       course: mockCourse,
@@ -37,14 +37,14 @@ describe("POST /api/applications (integration with Express)", () => {
       workExperience: "2 years"
     };
 
-    const mockAppRepo = {
+    const mockAppRepo = { //mocks application repo
       create: jest.fn((data) => data),
-      save: jest.fn().mockResolvedValue(mockSavedApp)
+      save: jest.fn().mockResolvedValue(mockSavedApp) 
     };
-    const mockApplicantRepo = {
+    const mockApplicantRepo = { //mocks applicant repo
       findOne: jest.fn().mockResolvedValue(mockApplicant)
     };
-    const mockCourseRepo = {
+    const mockCourseRepo = { //mocks course repo
       findOne: jest.fn().mockResolvedValue(mockCourse)
     };
 
@@ -59,12 +59,13 @@ describe("POST /api/applications (integration with Express)", () => {
     const app = express();
     app.use(express.json());
 
+    // uses actual ApplicationController for test
     const controller = new ApplicationController();
     app.post("/api/applications", async (req, res) => {
          await controller.create(req, res);
             });
 
-    const response = await request(app).post("/api/applications").send({
+    const response = await request(app).post("/api/applications").send({ // sends example data to API
       applicantID: 1,
       courseID: 1,
       availability: "Full Time",
@@ -74,7 +75,7 @@ describe("POST /api/applications (integration with Express)", () => {
       workExperience: "2 years"
     });
 
-    expect(response.status).toBe(201);
-    expect(response.body).toEqual(expect.objectContaining(mockSavedApp));
+    expect(response.status).toBe(201); // if success returns 201
+    expect(response.body).toEqual(expect.objectContaining(mockSavedApp)); // response body should contain mocked app data
   });
 });

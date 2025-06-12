@@ -24,11 +24,11 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
 
-    const success = await login(username, password, userType!);
-    if (success) {
+    const result = await login(username, password, userType!);
+    if (result.success) {
       router.push("/myprofile");
     } else {
-      setError("Invalid username or password, please try again!");
+      setError(result.message || "Login failed"); // gets specific message from backend relating to error type
     }
   };
 

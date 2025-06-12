@@ -1,4 +1,4 @@
-import { Entity, OneToMany, CreateDateColumn } from "typeorm";
+import { Entity, OneToMany, Column } from "typeorm";
 import { User } from "./user.entity";
 import { Application } from "./application.entity";
 
@@ -9,4 +9,8 @@ export class Applicant extends User { // https://orkhan.gitbook.io/typeorm/docs/
     
     @OneToMany(() => Application, (application) => application.applicant)
     applications: Application[];
+
+    @Column({ default: false })
+    blocked: boolean;
+
 }

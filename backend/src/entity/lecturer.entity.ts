@@ -1,4 +1,4 @@
-import { Entity, ManyToMany, CreateDateColumn, OneToMany } from "typeorm";
+import { Entity, ManyToMany, OneToMany } from "typeorm";
 import { User } from "./user.entity";
 import { Course } from './course.entity';
 import { Comment } from "./comment.entity";

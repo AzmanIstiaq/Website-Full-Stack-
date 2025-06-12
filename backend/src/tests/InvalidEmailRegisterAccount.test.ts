@@ -12,7 +12,7 @@ jest.mock("../data-source", () => {
     ...actual,
     AppDataSource: {
       ...actual.AppDataSource,
-      getRepository: jest.fn(),   // we still stub this, though it won’t be hit
+      getRepository: jest.fn(),    // wont be called, invalid email should trip first
     },
   };
 });

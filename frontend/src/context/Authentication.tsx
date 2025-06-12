@@ -9,7 +9,7 @@ type User = Applicant | Lecturer;
 
 interface AuthContextType {
   user: User | null;
-  login: (username: string, password: string, userType: "Applicant" | "Lecturer") => Promise<boolean>;
+  login: (username: string, password: string, userType: "Applicant" | "Lecturer") => Promise<{ success: boolean; message?: string }>; // login function returns an error message if fails
   logout: () => void;
 }
 
@@ -28,16 +28,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
 
-  const login = async (username: string, password: string, userType: "Applicant" | "Lecturer"): Promise<boolean> => {
-    try {
-      const user = await authApi.login(username, password, userType);
-      setUser(user);
-      localStorage.setItem("currentUser", JSON.stringify(user));
-      return true;
-    } catch {
+  const login = async (username: string, password: string, userType: "Applicant" | "Lecturer"): Promise<{ success: boolean; message?: string }> => {
+    const result = await authApi.login(username, password, userType);
 
-      return false;
+    if (result.success && result.user) {
+      setUser(result.user);
+      localStorage.setItem("currentUser", JSON.stringify(result.user));
     }
+
+    return result;
   };
 
   // logout current user, user set to null, status removed from local storage
