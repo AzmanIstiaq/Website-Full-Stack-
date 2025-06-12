@@ -42,7 +42,7 @@ export default function SignupPage() {
             return;
         }
 
-        const emailRegex = /^[a-zA-Z0-9]+@(?:[a-zA-Z0-9]+\.)+[A-Za-z]+$/; // https://stackoverflow.com/questions/41348459/regex-in-react-email-validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(formData.email)) { // tests user entered email against validation pattern
             setError("Invalid email format");
             return;

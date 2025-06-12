@@ -28,7 +28,7 @@ describe("POST /api/login with wrong user data", () => {
       findOne: mockFindOne,
     });
 
-    // forces hash comparison as false
+    // mocks hash compare as false
     (bcrypt.compare as jest.Mock).mockResolvedValue(false);
 
     const response = await request(app)

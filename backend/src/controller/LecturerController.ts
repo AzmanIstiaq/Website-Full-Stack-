@@ -51,7 +51,7 @@ export class LecturerController {
       return response.status(400).json({ message: "Username must be at least 2 characters long" });
     }
 
-    const emailRegex = /^[a-zA-Z0-9]+@(?:[a-zA-Z0-9]+\.)+[A-Za-z]+$/; // https://stackoverflow.com/questions/41348459/regex-in-react-email-validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email || !emailRegex.test(email)) { // tests user entered email against validation pattern
       return response.status(400).json({ message: "Invalid email format" });
     }
